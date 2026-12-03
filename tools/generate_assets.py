@@ -582,6 +582,7 @@ def make_logo_icons(tmp: Path):
         ("kalilinux.svg", "kali.png"),
         ("popos.svg", "pop.png"),
         ("zorin.svg", "zorin.png"),
+        ("almalinux.svg", "almalinux.png"),
         ("linux.svg", "gnu-linux.png"),
         ("linux.svg", "linux.png"),
         ("freebsd.svg", "freebsd.png"),
