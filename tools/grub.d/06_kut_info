@@ -33,4 +33,24 @@ if ! "$renderer" "$template" "$theme" >&2; then
     printf 'Kut: could not refresh %s; keeping the previous file\n' "$theme" >&2
 fi
 
+# When GRUB leaves the menu to boot an entry, gfxterm clears its window to
+# black unless it has a background bitmap.  Give it the Kut artwork, scaled
+# while gfxterm still spans the whole screen (before the theme takes over),
+# so the screen keeps the same picture while the kernel and initrd load.
+background="$themedir/background.png"
+if [ -r "$background" ] && [ -n "${pkgdatadir:-}" ] &&
+    [ -r "$pkgdatadir/grub-mkconfig_lib" ]; then
+    . "$pkgdatadir/grub-mkconfig_lib"
+    if is_path_readable_by_grub "$background"; then
+        prepare_grub_to_access_device "$(${grub_probe} --target=device "$background")"
+        cat << EOF
+# --- Kut full-screen terminal background ------------------------------------
+insmod png
+if [ -n "\$theme" ]; then
+  background_image -m stretch $(make_system_path_relative_to_its_root "$background")
+fi
+EOF
+    fi
+fi
+
 exit 0
