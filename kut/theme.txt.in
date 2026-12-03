@@ -11,6 +11,17 @@ desktop-image: "background.png"
 
 terminal-font: "Share Tech Mono Regular 16"
 
+# GRUB defaults the terminal window to a centred box covering 70% of the
+# screen. Everything GRUB prints after leaving the menu (loading messages,
+# the screen clear before a kernel starts, the background_image stretch)
+# uses that window, which shows up as a black or shrunken box in the middle
+# of the artwork. Keep the window full-screen so it lines up with the desktop.
+terminal-left: "0"
+terminal-top: "0"
+terminal-width: "100%"
+terminal-height: "100%"
+terminal-border: "0"
+
 # ---------------------------------------------------------------------------
 #  Boot menu
 # ---------------------------------------------------------------------------
