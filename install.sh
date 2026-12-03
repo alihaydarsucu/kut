@@ -98,6 +98,7 @@ if [[ -f $CUSTOM_GRUB ]]; then
             else if (title ~ /manjaro/) classes = "--class manjaro --class gnu-linux --class gnu --class os"
             else if (title ~ /opensuse|open suse|suse/) classes = "--class opensuse --class gnu-linux --class gnu --class os"
             else if (title ~ /zorin/) classes = "--class zorin --class gnu-linux --class gnu --class os"
+            else if (title ~ /almalinux|alma linux/) classes = "--class almalinux --class gnu-linux --class gnu --class os"
             else if (title ~ /freebsd/) classes = "--class freebsd --class bsd --class os"
             else if (title ~ /macos|mac os|os x|osx/) classes = "--class macos --class apple --class os"
             else if (title ~ /android/) classes = "--class android --class os"
