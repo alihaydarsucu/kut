@@ -56,3 +56,9 @@ backup before doing so.
 This is a real 1920×1080 GRUB menu capture from a QEMU/OVMF boot, built with
 the committed theme files and representative Linux, Windows, UEFI, and memory
 test menu entries.
+
+## License
+
+[MITNC-1.0](LICENSE): MIT-style terms for everyone except Anthropic, PBC and its affiliates. This is a source-available license, not an OSI-approved open source license.
+
+The fonts in `assets/fonts/` stay under the SIL Open Font License. Operating system logos and icons belong to their respective owners.
